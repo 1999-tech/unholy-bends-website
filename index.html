@@ -422,6 +422,10 @@
   #page-releases .teaser-info h3{color:var(--rl-cream);}
   #page-releases .teaser-info p, #page-releases .teaser-info .type-label{color:var(--rl-lav);}
   #page-releases .teaser-window{color:var(--rl-pink);}
+  #page-releases .ep-tracks{list-style:none;margin:0 0 26px;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-family:'Space Mono',monospace;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--rl-lav);counter-reset:t;}
+  #page-releases .ep-tracks li{counter-increment:t;}
+  #page-releases .ep-tracks li::before{content:counter(t,decimal-leading-zero) ' ';color:var(--rl-pink);}
+  #page-releases .ep-tracks strong{color:var(--rl-cream);font-weight:700;}
   #page-releases .notify-card{background:rgba(11,10,38,0.8);border-color:rgba(214,90,208,0.35);}
   #page-releases .notify-text p{color:var(--rl-lav);}
   #page-releases .notify-form input{background:#0b0a26;border-color:rgba(182,176,216,0.3);}
@@ -608,7 +612,7 @@
 <!-- ============ RELEASES ============ -->
 <div class="page" id="page-releases">
   <section id="page-head-wrap">
-    <div class="eyebrow">Next Up // Out Dec 4</div>
+    <div class="eyebrow">Next Up // Out Jan 8</div>
     <h1 class="page-title">Releases<span>.</span></h1>
     <p class="page-sub">What's coming, before it exists anywhere else.</p>
   </section>
@@ -617,13 +621,14 @@
     <div class="release-card">
       <div class="release-flag"><span class="rec-dot"></span> Dropping soon</div>
       <div class="release-grid">
-        <div class="release-visual" role="img" aria-label="Sunset cover art" style="background-image:url(img/sunset-cover.jpg);background-size:cover;background-position:center;"></div>
+        <div class="release-visual" role="img" aria-label="Ghosts EP cover art" style="background-image:url(img/ghosts-ep-cover.jpg);background-size:cover;background-position:center;"></div>
         <div class="release-info">
-          <h2><span>Sunset</span></h2>
-          <p class="teaser">A song about missing someone you've already learned to live without.</p>
-          <div class="month-target"><span class="month">4 DECEMBER</span><span class="note">— 2026 // UB-002</span></div>
+          <h2><span>Ghosts</span></h2>
+          <p class="teaser">Five songs about the people, and the versions of yourself, that stay with you after they're gone.</p>
+          <div class="month-target"><span class="month">8 JANUARY</span><span class="note">— 2027 // EP · 5 tracks</span></div>
+          <ol class="ep-tracks"><li>Feels</li><li>Denial</li><li>Sunset</li><li>Laila</li><li><strong>Ghost</strong></li></ol>
           <div class="release-actions">
-            <a class="btn-primary" href="https://ffm.to/unholybends-sunset" target="_blank" rel="noopener">Pre-save</a>
+            <a href="#notifyForm" class="btn-primary" onclick="document.getElementById('notifyEmail').focus();return false;">Get notified</a>
             <a href="#" class="btn-ghost" onclick="goTo('press');return false;">Follow for updates →</a>
           </div></div>
       </div>
@@ -631,14 +636,25 @@
   </section>
 
   <section style="padding-bottom:100px;">
-    <div class="eyebrow">Further out</div>
-    <div class="teaser-card">
-      <div class="teaser-visual" role="img" aria-label="Ghosts EP cover art" style="width:220px;height:220px;background-image:url(img/ghosts-ep-cover.jpg);background-size:cover;background-position:center;"></div>
+    <div class="eyebrow">Out now</div>
+    <div class="teaser-card" style="margin-bottom:24px;">
+      <div class="teaser-visual" role="img" aria-label="Sunset cover art" style="width:220px;height:220px;background-image:url(img/sunset-cover.jpg);background-size:cover;background-position:center;"></div>
       <div class="teaser-info">
-        <div class="type-label">EP // 5 tracks</div>
-        <h3>Ghosts</h3>
-        <p>Laila, Sunset, Ghost, Denial, and an intro that opens on a voicemail. Out at the start of the new year.</p>
-        <div class="teaser-window">Out — 8 January 2027</div>
+        <div class="type-label">Single // UB-002 · also on Ghosts</div>
+        <h3>Sunset</h3>
+        <p>A song about missing someone you've already learned to live without.</p>
+        <div class="teaser-window">Out now — 4 December 2026</div>
+        <div class="release-actions" style="margin-top:18px;"><a class="btn-primary" href="https://ffm.to/unholybends-sunset" target="_blank" rel="noopener">Listen</a></div>
+      </div>
+    </div>
+    <div class="teaser-card">
+      <div class="teaser-visual" role="img" aria-label="Laila cover art" style="width:220px;height:220px;background-image:url(img/laila-cover.jpg);background-size:cover;background-position:center;"></div>
+      <div class="teaser-info">
+        <div class="type-label">Single // UB-001 · also on Ghosts</div>
+        <h3>Laila</h3>
+        <p>Loving your best friend in silence while she tells you about everyone else.</p>
+        <div class="teaser-window">Out now — 6 November 2026</div>
+        <div class="release-actions" style="margin-top:18px;"><a class="btn-primary" href="https://open.spotify.com/artist/2FBFS3LgiujnhEY6a7hDXM" target="_blank" rel="noopener">Listen</a></div>
       </div>
     </div>
   </section>
@@ -676,7 +692,7 @@
     <div class="tl-row"><div class="tl-year">2022</div><div class="tl-content"><span class="tl-tag">Bad timing, or perfect timing</span><h4>Still Beating</h4><p>A Mac DeMarco cover, put out right around Valentine's Day, fresh off a breakup.</p></div></div>
     <div class="tl-row"><div class="tl-year">2024</div><div class="tl-content"><span class="tl-tag">Finding the shape</span><h4>Oblivion</h4><p>Still didn't know what my sound was, so every track went its own way. Co-produced with Ow Feng.</p></div></div>
     <div class="tl-row"><div class="tl-year">2025</div><div class="tl-content"><span class="tl-tag">A new era</span><h4>Velvet Skies</h4><p>The noise got more honest. First sign of the album that's coming next, co-written with Ow Feng.</p></div></div>
-    <div class="tl-row"><div class="tl-year">2026</div><div class="tl-content"><span class="tl-tag">What's next</span><h4>New single + an EP taking shape</h4><p>Still being recorded, still bending as it goes. More on the <a href="#" onclick="goTo('releases');return false;" style="color:var(--mustard);">Releases page</a>.</p></div></div>
+    <div class="tl-row"><div class="tl-year">2026</div><div class="tl-content"><span class="tl-tag">What's next</span><h4>Laila, Sunset, and the Ghosts EP</h4><p>Two singles out, a five-track EP on 8 January 2027. More on the <a href="#" onclick="goTo('releases');return false;" style="color:var(--mustard);">Releases page</a>.</p></div></div>
   </section>
 
   <section style="padding-bottom:120px;">
