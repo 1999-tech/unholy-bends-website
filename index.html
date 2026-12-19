@@ -457,6 +457,40 @@
     #page-releases .release-visual{width:100%;max-width:280px;height:auto;aspect-ratio:1;}
   }
   @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;}}
+
+  /* ===== MERCH ===== */
+  .merch-info .type-label,.merch-sticker .type-label{font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:2px;color:var(--mustard);text-transform:uppercase;margin-bottom:10px;}
+  .merch-card{border:1px solid rgba(227,178,60,0.35);background:linear-gradient(135deg, rgba(227,178,60,0.05), rgba(184,64,47,0.05));padding:48px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px;align-items:start;}
+  .merch-main{position:relative;aspect-ratio:1200/1357;background:#1c1a17;overflow:hidden;border:1px solid rgba(237,228,212,0.12);}
+  .merch-main img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s ease;}
+  .merch-thumbs{display:flex;gap:12px;margin-top:14px;}
+  .merch-thumbs button{flex:1;aspect-ratio:1;padding:0;border:1px solid rgba(237,228,212,0.18);background:#1c1a17 center/cover no-repeat;cursor:pointer;opacity:.6;transition:all .2s ease;}
+  .merch-thumbs button.on,.merch-thumbs button:hover{opacity:1;border-color:var(--mustard);}
+  .merch-info h2{font-family:'Anton',sans-serif;font-size:clamp(2rem,4vw,3.1rem);text-transform:uppercase;letter-spacing:1px;line-height:1;}
+  .merch-info h2 span{color:var(--mustard);}
+  .merch-price{font-family:'Space Mono',monospace;font-size:1.25rem;margin:14px 0 6px;color:var(--paper);}
+  .merch-price small{font-size:.7rem;color:var(--paper-dim);letter-spacing:1px;margin-left:8px;}
+  .merch-desc{color:var(--paper-dim);line-height:1.65;margin:18px 0 26px;font-size:.98rem;}
+  .merch-label{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--paper-dim);margin:22px 0 10px;}
+  .merch-label b{color:var(--paper);font-weight:400;}
+  .merch-opts{display:flex;gap:10px;flex-wrap:wrap;}
+  .merch-opt{font-family:'Space Mono',monospace;font-size:.74rem;letter-spacing:1.5px;text-transform:uppercase;background:none;color:var(--paper);border:1px solid rgba(237,228,212,0.25);padding:11px 18px;cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:all .2s ease;}
+  .merch-opt:hover{border-color:var(--paper);}
+  .merch-opt.on{border-color:var(--mustard);color:var(--mustard);}
+  .merch-opt .sw{width:14px;height:14px;border-radius:50%;border:1px solid rgba(237,228,212,0.4);}
+  .merch-opt[disabled]{opacity:.32;cursor:not-allowed;text-decoration:line-through;}
+  .merch-stock{font-family:'Space Mono',monospace;font-size:.68rem;letter-spacing:1px;color:var(--brick);margin-top:10px;min-height:1em;}
+  .merch-buy{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;}
+  .merch-note{font-size:.82rem;color:var(--paper-dim);margin-top:14px;line-height:1.6;}
+  .merch-specs{list-style:none;margin-top:30px;border-top:1px solid rgba(237,228,212,0.12);}
+  .merch-specs li{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid rgba(237,228,212,0.08);font-size:.86rem;}
+  .merch-specs li span:first-child{font-family:'Space Mono',monospace;font-size:.66rem;letter-spacing:2px;text-transform:uppercase;color:var(--paper-dim);padding-top:3px;}
+  .merch-specs li span:last-child{text-align:right;}
+  .merch-sticker{display:flex;gap:40px;align-items:center;border:1px dashed rgba(237,228,212,0.18);padding:36px;flex-wrap:wrap;}
+  .merch-sticker img{width:260px;max-width:100%;display:block;}
+  .merch-sticker h3{font-family:'Anton',sans-serif;font-size:1.7rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+  .merch-sticker p{color:var(--paper-dim);line-height:1.6;max-width:460px;}
+  @media (max-width:900px){.merch-card{grid-template-columns:1fr;padding:22px;gap:30px;}.merch-sticker{padding:24px;}}
 </style>
 </head>
 <body>
@@ -476,6 +510,7 @@
       <li><a data-target="releases">Releases</a></li>
       <li><a data-target="universe">Universe</a></li>
       <li><a data-target="tour">Tour</a></li>
+      <li><a data-target="merch">Merch</a></li>
       <li><a data-target="press">Press</a></li>
     </ul>
   </nav>
@@ -499,7 +534,8 @@
         <li><a data-target="releases"><span class="num">04</span> Releases</a></li>
         <li><a data-target="universe"><span class="num">05</span> Universe</a></li>
         <li><a data-target="tour"><span class="num">06</span> Tour</a></li>
-        <li><a data-target="press"><span class="num">07</span> Press</a></li>
+        <li><a data-target="merch"><span class="num">07</span> Merch</a></li>
+        <li><a data-target="press"><span class="num">08</span> Press</a></li>
       </ul>
     </nav>
   </div>
@@ -847,10 +883,70 @@
   </section>
 </div>
 
+
+<!-- ============ MERCH ============ -->
+<div class="page" id="page-merch">
+  <section id="page-head-wrap">
+    <div class="eyebrow">Ghosts // Merch</div>
+    <h1 class="page-title">Merch<span>.</span></h1>
+    <p class="page-sub">The Ghosts tee. Ten pieces for the first run, printed in France. A sticker comes with every one.</p>
+  </section>
+
+  <section style="padding-bottom:60px;">
+    <div class="merch-card">
+      <div>
+        <div class="merch-main"><img id="merchMain" src="img/merch-black-front.jpg" alt="Ghosts t-shirt, black, front"></div>
+        <div class="merch-thumbs" id="merchThumbs"></div>
+      </div>
+      <div class="merch-info">
+        <div class="type-label">Ghosts // EP tee</div>
+        <h2>Ghosts <span>tee</span></h2>
+        <div class="merch-price">25 € <small>+ shipping</small></div>
+        <p class="merch-desc">The cover over your heart on the front. The whole tracklist on the back, from After The Beep .. to Ghost. Made for the EP out on 8 January 2027.</p>
+
+        <div class="merch-label">Colour: <b id="merchColourName">Black</b></div>
+        <div class="merch-opts" id="merchColours">
+          <button class="merch-opt on" data-colour="black"><span class="sw" style="background:#1e1d20"></span>Black</button>
+          <button class="merch-opt" data-colour="beige"><span class="sw" style="background:#d8ccb6"></span>Sand</button>
+        </div>
+
+        <div class="merch-label">Size: <b id="merchSizeName">—</b></div>
+        <div class="merch-opts" id="merchSizes"></div>
+        <div class="merch-stock" id="merchStock"></div>
+
+        <div class="merch-buy">
+          <a class="btn-primary" id="merchOrder" href="https://ig.me/m/iamunholyb" target="_blank" rel="noopener">Order on Instagram</a>
+          <a class="btn-ghost" id="merchMail" href="mailto:unholybends@gmail.com">Order by email →</a>
+        </div>
+        <p class="merch-note" id="merchNote">Pick a colour and a size, then send me a message: I reply with the payment link and ship it to you. Shipping across France is about 5 €.</p>
+
+        <ul class="merch-specs">
+          <li><span>Fabric</span><span>Ring-spun cotton, 190 g/m²</span></li>
+          <li><span>Front</span><span>Ghosts cover, left chest, 9 cm</span></li>
+          <li><span>Back</span><span>Tracklist, 28 cm</span></li>
+          <li><span>Print</span><span>Made in France</span></li>
+          <li><span>Ships</span><span>From early January 2027</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-bottom:110px;">
+    <div class="merch-sticker">
+      <img src="img/merch-sticker.jpg" alt="Ghosts sticker with a QR code">
+      <div>
+        <div class="type-label">Free with every tee</div>
+        <h3>The Ghosts sticker</h3>
+        <p>Scan it and the EP starts playing. Stick it on a guitar case, a laptop, a lamppost.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
 <footer>
   <div class="foot-links">
     <a onclick="goTo('home')">Home</a><a onclick="goTo('music')">Music</a><a onclick="goTo('videos')">Videos</a>
-    <a onclick="goTo('releases')">Releases</a><a onclick="goTo('universe')">Universe</a><a onclick="goTo('tour')">Tour</a><a onclick="goTo('press')">Press</a>
+    <a onclick="goTo('releases')">Releases</a><a onclick="goTo('universe')">Universe</a><a onclick="goTo('tour')">Tour</a><a onclick="goTo('merch')">Merch</a><a onclick="goTo('press')">Press</a>
   </div>
   <div class="foot-copy">© UNHOLY BENDS — TRACKING SINCE 2024</div>
 </footer>
@@ -986,6 +1082,34 @@
       setTimeout(() => { presaveBtn.textContent = original; }, 2000);
     });
   }
+
+
+  // ===== MERCH =====
+  (function(){
+    const STOCK={black:{S:2,M:2,L:1},beige:{S:2,M:2,L:1}};
+    const NAMES={black:'Black',beige:'Sand'};
+    let colour='black', size=null, view='front';
+    const main=document.getElementById('merchMain'); if(!main) return;
+    const thumbs=document.getElementById('merchThumbs'), sizes=document.getElementById('merchSizes');
+    function img(c,v){return 'img/merch-'+c+'-'+v+'.jpg';}
+    function render(){
+      main.style.opacity=0; setTimeout(()=>{main.src=img(colour,view);main.alt='Ghosts t-shirt, '+NAMES[colour].toLowerCase()+', '+view;main.style.opacity=1;},120);
+      thumbs.innerHTML='';
+      ['front','back'].forEach(v=>{const b=document.createElement('button');b.style.backgroundImage='url('+img(colour,v)+')';b.setAttribute('aria-label',v);if(v===view)b.classList.add('on');b.onclick=()=>{view=v;render();};thumbs.appendChild(b);});
+      document.querySelectorAll('#merchColours .merch-opt').forEach(b=>b.classList.toggle('on',b.dataset.colour===colour));
+      document.getElementById('merchColourName').textContent=NAMES[colour];
+      sizes.innerHTML='';
+      Object.keys(STOCK[colour]).forEach(sz=>{const b=document.createElement('button');b.className='merch-opt';b.textContent=sz;const n=STOCK[colour][sz];if(!n){b.disabled=true;}if(sz===size)b.classList.add('on');b.onclick=()=>{size=sz;render();};sizes.appendChild(b);});
+      if(size&&!STOCK[colour][size]) size=null;
+      document.getElementById('merchSizeName').textContent=size||'—';
+      const n=size?STOCK[colour][size]:0;
+      document.getElementById('merchStock').textContent=size?(n===1?'Last one in this size':n+' left in this size'):'';
+      const label='Ghosts tee — '+NAMES[colour]+(size?' — '+size:'');
+      document.getElementById('merchMail').href='mailto:unholybends@gmail.com?subject='+encodeURIComponent('[Merch] '+label)+'&body='+encodeURIComponent('Hi! I would like the '+label+'.\n\nName:\nAddress:\n');
+    }
+    document.querySelectorAll('#merchColours .merch-opt').forEach(b=>b.onclick=()=>{colour=b.dataset.colour;render();});
+    render();
+  })();
 
   // ===== NAVIGATION =====
   function goTo(target){
